@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond Immersion: Emerging Research Directions in Human-Computer Interaction, AI and XR · M. Rahman</title><meta name="description" content="Six research opportunities that connect controllable intelligence, embodied interaction and meaningful evaluation, with practical questions for future experiments.">
+<link rel="canonical" href="https://mustafizur-r.github.io/blog/posts/emerging-hci-research-directions/">
+<meta property="og:type" content="article"><meta property="og:title" content="Beyond Immersion: Emerging Research Directions in Human-Computer Interaction, AI and XR"><meta property="og:description" content="Six research opportunities that connect controllable intelligence, embodied interaction and meaningful evaluation, with practical questions for future experiments."><meta property="og:url" content="https://mustafizur-r.github.io/blog/posts/emerging-hci-research-directions/"><meta property="og:image" content="https://mustafizur-r.github.io/blog/posts/emerging-hci-research-directions/emerging-hci-research-directions.webp">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="/blog/feed.xml">
+<link rel="icon" href="/media/m.webp"><link rel="stylesheet" href="/css/main.css"><link rel="stylesheet" href="/css/blog.css">
+<script defer src="/js/portfolio.js"></script><script defer src="/js/blog.js"></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Beyond Immersion: Emerging Research Directions in Human-Computer Interaction, AI and XR", "description": "Six research opportunities that connect controllable intelligence, embodied interaction and meaningful evaluation, with practical questions for future experiments.", "url": "https://mustafizur-r.github.io/blog/posts/emerging-hci-research-directions/", "inLanguage": "en", "author": {"@type": "Person", "name": "Md Mustafizur Rahman", "url": "https://mustafizur-r.github.io/#about"}, "datePublished": "2026-12-11", "dateModified": "2026-12-11", "image": "https://mustafizur-r.github.io/blog/posts/emerging-hci-research-directions/emerging-hci-research-directions.webp"}</script></head>
+<body class="blog-page" id="top"><a class="skip" href="#blog-main">Skip to content</a><header id="navigator"><div class="wrap header-inner"><a class="brand" href="/#profile"><b aria-hidden="true" class="monogram">MR</b> M. Rahman</a><nav aria-label="Primary navigation" id="navigation">
+<a class="" href="/#about"><span>About</span></a>
+<a class="" href="/#news"><span>News</span></a>
+<a class="" href="/#publications"><span>Publications</span></a>
+<a class="" href="/#research"><span>Research</span></a>
+<a href="/#work_experience"><span>Background</span></a>
+<a aria-current="page" href="/blog/"><span>Blog</span></a>
+<a class="" href="/#contact"><span>Contact</span></a>
+</nav><div class="utilities"><a href="/ja/blog/" hreflang="ja" id="language" lang="ja">日本語</a><button aria-label="Switch theme" id="theme"><span aria-hidden="true">◐</span></button><button aria-controls="navigation" aria-expanded="false" id="menu"><span>Menu</span></button></div></div></header><main id="blog-main"><div class="wrap"><article class="post"><a href="/blog/">← Back to blog</a><p class="study-meta">Research Insights</p><h1>Beyond Immersion: Emerging Research Directions in Human-Computer Interaction, AI and XR</h1>
+<div class="byline"><img alt="" width="48" height="48" src="/media/mustafizur.webp"><div>Md Mustafizur Rahman<br><time datetime="2026-12-11">2026-12-11</time> · 6 min read</div></div><p class="article-meta">Available in English only.</p><a class="blog-figure" href="/blog/posts/emerging-hci-research-directions/emerging-hci-research-directions.webp" target="_blank" rel="noopener noreferrer">
+<img src="/blog/posts/emerging-hci-research-directions/emerging-hci-research-directions.webp" alt="Beyond Immersion: Emerging Research Directions in Human-Computer Interaction, AI and XR" loading="lazy"><span>Open full-size figure ↗</span></a><details class="post-contents" open><summary>On this page</summary><ol><li><a href="#section-1">1. Controllable, physically plausible human motion</a></li><li><a href="#section-2">2. Spatial and temporal annotation of moving humans</a></li><li><a href="#section-3">3. Multimodal interaction with explicit intent</a></li><li><a href="#section-4">4. Adaptive AR guidance with a verifiable knowledge source</a></li><li><a href="#section-5">5. Patient-specific representations and rehabilitation digital twins</a></li><li><a href="#section-6">6. Explainability, trust and evaluation in immersive AI</a></li><li><a href="#section-7">A practical research roadmap</a></li><li><a href="#section-8">Closing perspective</a></li><li><a href="#section-9">Selected starting points</a></li></ol></details>
+<div class="post-body"><p>A headset can place digital content in front of a user. A generative model can produce a plausible animation. Neither capability, on its own, guarantees that a system helps a person understand a problem, make a better decision or learn a new skill.</p>
+<p>The next challenge for Human-Computer Interaction (HCI) is to connect these capabilities with human intent. Instead of treating AI as a content generator and XR as a display, we can design interactive systems that observe, communicate, adapt and remain accountable to their users.</p>
+<p>The following six directions form a proposed research agenda. They are not predictions of inevitable technological progress or claims that these problems are unexplored. Each identifies a concrete question that could be tested through an interactive prototype and a carefully designed evaluation.</p>
+<h2 id="section-1">1. Controllable, physically plausible human motion</h2>
+<p>Text-conditioned motion generation has progressed from offline animation toward interactive control. Human Motion Diffusion Model (ICLR 2023) demonstrated the flexibility of diffusion for human motion; ARDY (SIGGRAPH 2026) explores interactive generation with temporal and kinematic constraints.</p>
+<p>A clinically meaningful movement, however, cannot be defined by visual plausibility alone. A generated gait could look smooth while misrepresenting foot contact, speed, asymmetry or the relationship between symptoms and joint motion. This makes <strong>control fidelity</strong> a separate research objective.</p>
+<p><strong>Research question:</strong> Can a model preserve the characteristics of a specific impairment while satisfying motion constraints and responding to interactive severity adjustments?</p>
+<p>A prototype might combine a generative prior, contact-aware constraints and clinician-controlled parameters. Evaluate it against fixed animation and unconstrained generation using motion measurements, independent expert judgments, and error cases. Synthetic examples should not be treated as patient-specific clinical replicas without independent validation.</p>
+<h2 id="section-2">2. Spatial and temporal annotation of moving humans</h2>
+<p>Many digital annotation tools assume that the object remains static. Human movement challenges that assumption because the relevant body part and its position change over time.</p>
+<p>An annotation could include a timestamp or interval, motion phase, anatomical location and impairment label. Rather than placing a mark at an absolute position, an immersive interface could attach the observation to a body-local representation and synchronize it with playback.</p>
+<p><strong>Research question:</strong> Which combination of pointing, stylus input and temporal controls helps experts annotate moving articulated targets accurately without disrupting their observation process?</p>
+<p>Compare interaction methods across target size and speed. Evaluate spatial error, timing error, completion time, annotation consistency and perceived workload. Expert feedback could reveal whether an accurate mark is actually meaningful for professional communication.</p>
+<h2 id="section-3">3. Multimodal interaction with explicit intent</h2>
+<p>Hands, pens, controllers, head direction, speech and system-mediated gaze each convey different types of information. Combining them is not necessarily an improvement. Two signals can conflict, and a system may misinterpret passive attention as a command.</p>
+<p>A promising architecture separates target indication from deliberate commitment. For example, pointing may identify a candidate object, while a button confirms the intended action. Speech can provide a semantic label, and the interface can display the interpreted command before execution.</p>
+<p><strong>Research question:</strong> Can a confidence-aware multimodal interface reduce interaction errors without increasing the cost of confirmation?</p>
+<p>Compare single-modality interaction with a defined fusion strategy and an explicit-confirmation baseline. Measure false activations, recovery effort, task performance and accessibility. Respect platform restrictions on eye-tracking data and user consent; do not assume every headset exposes the same signals.</p>
+<h2 id="section-4">4. Adaptive AR guidance with a verifiable knowledge source</h2>
+<p>A language model can turn procedural information into an interactive conversation. In an AR setting, its output can be situated next to the equipment or object that a person is using. But a plausible explanation is not necessarily a correct instruction.</p>
+<p>An adaptive system could retrieve a verified manual, estimate the current task step, and present guidance appropriate to the user's experience. When uncertain, it should ask for clarification or defer to an expert rather than confidently inventing the next step.</p>
+<p><strong>Research question:</strong> Does evidence-grounded, expertise-adaptive guidance improve task performance and knowledge retention compared with static instructions and non-adaptive AR guidance?</p>
+<p>Assess procedural errors, completion time, delayed recall, assistance requests and inappropriate guidance. Use a controlled, non-hazardous task first, and include deliberately ambiguous situations to test how the system handles uncertainty.</p>
+<h2 id="section-5">5. Patient-specific representations and rehabilitation digital twins</h2>
+<p>A digital human representation becomes more useful when it can preserve a person's measurable movement characteristics across repeated sessions. Combining motion capture, longitudinal observations and simulation may eventually enable more informative visual comparisons.</p>
+<p>There is an important distinction between a descriptive avatar, a model calibrated to a particular person, and a predictive digital twin. A personalized appearance alone does not establish the ability to predict recovery or select treatment.</p>
+<p><strong>Research question:</strong> Which patient-specific measurements are necessary for a virtual representation to support a clinically meaningful comparison of movement over time?</p>
+<p>Begin with a small set of reproducible kinematic features. Compare the representation against independent measurements, quantify uncertainty and explore whether clinicians can interpret the changes. Prediction and treatment recommendations would require additional validation and appropriate ethical and clinical oversight.</p>
+<h2 id="section-6">6. Explainability, trust and evaluation in immersive AI</h2>
+<p>The quality of an AI-powered interface is not simply how impressive its output looks. Users also need to know what the system has observed, what it has inferred, and where its uncertainty lies.</p>
+<p>An explanation could be spatial: highlight the region that influenced an assessment, show the relevant observation interval, or compare the original input with an edited output. But a visually compelling explanation can also encourage misplaced confidence.</p>
+<p><strong>Research question:</strong> Can interactive evidence displays help users identify incorrect AI outputs and calibrate their reliance on the system?</p>
+<p>A study could compare a plain score, a textual explanation and a spatial evidence view. Include deliberately incorrect or ambiguous outputs, measure error detection and reliance, and assess whether users can explain the basis of their decisions. Ground-truth evidence and consent procedures should be defined before collecting data.</p>
+<h2 id="section-7">A practical research roadmap</h2>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Prototype</th>
+<th>Evidence to collect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Near term</td>
+<td>Moving-target annotation and controllable gait editing</td>
+<td>Selection accuracy, timing error, motion constraints, usability</td>
+</tr>
+<tr>
+<td>Medium term</td>
+<td>Multimodal annotation and evidence-grounded guidance</td>
+<td>Error recovery, workload, task learning, expert agreement</td>
+</tr>
+<tr>
+<td>Longer term</td>
+<td>Calibrated digital humans and explainable longitudinal systems</td>
+<td>Reproducibility, uncertainty calibration, external validity</td>
+</tr>
+</tbody>
+</table>
+<p>These are proposed stages, not fixed deadlines. Starting with a narrow interaction problem makes it possible to isolate the contribution before combining multiple technologies into a larger clinical system.</p>
+<h2 id="section-8">Closing perspective</h2>
+<p>The future of immersive technology may depend less on adding another input channel or generating a more realistic avatar, and more on making human intentions measurable and actionable. HCI can provide the bridge: careful interaction design, transparent representations and evaluation that tests what people can actually accomplish.</p>
+<p>A compelling system should not merely demonstrate what AI or XR can do. It should provide evidence of what people can do better with it, and under what conditions those improvements hold.</p>
+<h3 id="section-9">Selected starting points</h3>
+<ul>
+<li>Tevet et al., <a href="https://guytevet.github.io/mdm-page/">Human Motion Diffusion Model</a>, ICLR 2023.</li>
+<li>Zhao et al., <a href="https://research.nvidia.com/labs/sil/projects/ardy/">ARDY: Autoregressive Diffusion with Hybrid Representation for Interactive Human Motion Generation</a>, SIGGRAPH 2026.</li>
+<li>Apple Developer, <a href="https://developer.apple.com/documentation/arkit/arkit-in-visionos">ARKit in visionOS</a>, platform capabilities and development context.</li>
+<li>Apple Developer, <a href="https://developer.apple.com/documentation/visionos/adopting-best-practices-for-privacy">Adopting best practices for privacy and user preferences</a>, constraints for multimodal input design.</li>
+</ul>
+<p><em>This article and its conceptual infographic describe potential research directions. They are a perspective piece, not a systematic literature review, claim of novelty, or evidence of clinical effectiveness.</em></p>
+</div><div class="share"><button type="button" id="copy-link">Copy article link</button>
+<a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmustafizur-r.github.io%2Fblog%2Fposts%2Femerging-hci-research-directions%2F">LinkedIn</a> <a href="mailto:?subject=Beyond%20Immersion%3A%20Emerging%20Research%20Directions%20in%20Human-Computer%20Interaction%2C%20AI%20and%20XR&amp;body=https%3A%2F%2Fmustafizur-r.github.io%2Fblog%2Fposts%2Femerging-hci-research-directions%2F">Email</a><span role="status"></span></div>
+<section><h2>About the author</h2><p>Md Mustafizur Rahman</p><p>I explore the intersection of artificial intelligence, extended reality, and human-computer interaction to develop intelligent systems for healthcare and rehabilitation.</p><a href="/#about">Academic profile</a></section><section><h2>Related articles</h2><article class="article-card"><a class="blog-figure" href="/blog/posts/spatial-stylus-interaction/spatial-stylus-interaction.webp" target="_blank" rel="noopener noreferrer">
+<img src="/blog/posts/spatial-stylus-interaction/spatial-stylus-interaction.webp" alt="Beyond Controllers: Exploring Spatial Stylus Interaction with Meta Quest and Apple Vision Pro" loading="lazy"><span>Open full-size figure ↗</span></a><div><p class="study-meta">AI &amp; XR</p>
+<h3><a href="/blog/posts/spatial-stylus-interaction/">Beyond Controllers: Exploring Spatial Stylus Interaction with Meta Quest and Apple Vision Pro</a></h3><p>A developer-oriented exploration of two platform-specific spatial styli, their interaction techniques, and research opportunities beyond drawing.</p>
+<p class="article-meta">Md Mustafizur Rahman<br><time datetime="2026-12-11">2026-12-11</time> · 5 min read</p>
+<a class="read-article" href="/blog/posts/spatial-stylus-interaction/">Read Article →</a></div></article></section></article></div></main><footer id="contact"><div class="wrap foot"><div><h2><span>Contact</span></h2><p>Md Mustafizur Rahman</p></div><div><a class="" href="mailto:rahman.md_mustafizur.rp6@naist.ac.jp">rahman.md_mustafizur.rp6@naist.ac.jp</a><br/><a class="" href="mailto:mustafizur.cd@gmail.com">mustafizur.cd@gmail.com</a><br/><a href="/files/MdMustafizur_Rahman_rirekisho.pdf">Japanese résumé (PDF)</a></div><a class="" href="#top"><span>Back to top</span> ↑</a></div></footer></body></html>
