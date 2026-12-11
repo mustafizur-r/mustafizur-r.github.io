@@ -1,5 +1,13 @@
 # Final release verification
 
+## Link behavior update awaiting deployment approval
+
+The existing production baseline is `679704cf48bcaaa3953baf02411eb1e1d3d841da`. The next release is a direct child of that baseline. Use the new release SHA from the preparation record after approval.
+
+All 481 anchors across the nine public content pages were checked. The 272 external or document links have `target="_blank"` and `rel="noopener noreferrer"`. The remaining 209 use the current tab. The static DOM matched the approved site after excluding link behavior attributes, including the previous download hint on the local Japanese résumé. A server may still deliver a CV as a download according to its HTTP headers. Current and future Markdown references receive their attributes during generation. Full-size blog images use the current tab and the portfolio figure dialogs continue to open inline.
+
+Chrome verified the English and Japanese profile links opened isolated tabs with no opener or referrer using a local test destination, local certificate images opened in separate tabs, and portfolio figure dialogs, blog and language navigation, articles and infographic links stayed in the original tab. The public manifest remains 87 website files plus the empty Pages marker.
+
 ## December 11 publication candidate
 
 Both approved English articles have publication and modification date 2026-12-11. Only their draft flags changed in the supplied Markdown. The public build contains two English posts, their byte-identical original WebP covers, two English RSS items, zero Japanese RSS items and nine sitemap URLs. If deployment moves to another date, update both articles' dates to the actual publication day, regenerate and reverify the release before pushing main.

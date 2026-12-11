@@ -8,7 +8,7 @@ import math
 from pathlib import Path
 import re
 from shutil import copyfile
-from urllib.parse import quote
+from urllib.parse import quote, urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
 import yaml
@@ -124,6 +124,18 @@ def media(name, post, source, assets, optional=False):
 
 
 def render_body(p, source, assets):
+    def link_open(renderer, tokens, idx, options, env):
+        link = tokens[idx]
+        url = urlsplit(urljoin(SITE + p["url"], link.attrGet("href")))
+        if url.scheme in ("http", "https") and (
+            url.netloc != urlsplit(SITE).netloc
+            or url.path.lower().endswith(".pdf")
+            or "/files/certificates/" in url.path
+        ):
+            link.attrSet("target", "_blank")
+            link.attrSet("rel", "noopener noreferrer")
+        return renderer.renderToken(tokens, idx, options, env)
+
     def fence(tokens, idx, options, env):
         token = tokens[idx]
         language = token.info.strip()
@@ -152,6 +164,7 @@ def render_body(p, source, assets):
         return highlight(token.content, lexer, HtmlFormatter(cssclass="syntax"))
 
     parser = MarkdownIt("commonmark", {"html": False}).enable("table")
+    parser.add_render_rule("link_open", link_open)
     parser.renderer.rules["fence"] = fence
     tokens = parser.parse(p["body"])
     p["contents"] = []
@@ -185,7 +198,7 @@ def cover_figure(p):
     if not p["image"]:
         return ""
     label = loc(p["language"], "Open full-size figure", "図を原寸で開く")
-    return f'''<a class="blog-figure" href="{escape(p['image'])}" target="_blank" rel="noopener noreferrer">
+    return f'''<a class="blog-figure" href="{escape(p['image'])}">
 <img src="{escape(p['image'])}" alt="{escape(p['title'])}" loading="lazy"><span>{label} ↗</span></a>'''
 
 
@@ -236,7 +249,7 @@ def article(p, posts):
     return f'''<div class="wrap"><article class="post"><a href="{base(lang)}">← {t("Back to blog","ブログに戻る")}</a><p class="study-meta">{escape(category(p))}</p><h1>{escape(p["title"])}</h1>
 <div class="byline"><img alt="" width="48" height="48" src="/media/mustafizur.webp"><div>{escape(p["author"])}<br>{publication_label(p)} · {read_time(p)}</div></div>{available}{cover}{toc}
 <div class="post-body">{p["html"]}</div><div class="share"><button type="button" id="copy-link">{t("Copy article link","記事のリンクをコピー")}</button>
-<a href="https://www.linkedin.com/sharing/share-offsite/?url={url}">LinkedIn</a> <a href="mailto:?subject={quote(p["title"],safe="")}&amp;body={url}">{t("Email","メール")}</a><span role="status"></span></div>
+<a href="https://www.linkedin.com/sharing/share-offsite/?url={url}" target="_blank" rel="noopener noreferrer">LinkedIn</a> <a href="mailto:?subject={quote(p["title"],safe="")}&amp;body={url}">{t("Email","メール")}</a><span role="status"></span></div>
 <section><h2>{t("About the author","著者について")}</h2><p>{escape(p["author"])}</p><p>{bio}</p><a href="{t("/","/ja/")}#about">{t("Academic profile","プロフィール")}</a></section>{more}</article></div>'''
 
 
