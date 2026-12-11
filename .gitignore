@@ -1,0 +1,13 @@
+.idea/
+.ai/
+node_modules/
+__pycache__/
+.pytest_cache/
+test-results/
+playwright-report/
+.lighthouseci/
+content/blog/*
+!content/blog/example.md
+!content/blog/spatial-stylus-interaction.md
+!content/blog/emerging-hci-research-directions.md
+.venv/
